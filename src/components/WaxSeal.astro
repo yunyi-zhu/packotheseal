@@ -1,0 +1,8 @@
+---
+interface Props {
+  letter?: string;
+}
+const { letter = 'P' } = Astro.props;
+---
+
+<span class="wax-seal" aria-hidden="true">{letter}</span>

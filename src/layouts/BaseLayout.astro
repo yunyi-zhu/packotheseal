@@ -1,0 +1,94 @@
+---
+import '@fontsource/im-fell-english';
+import '@fontsource/im-fell-english/400-italic.css';
+import '@fontsource/cinzel-decorative/400.css';
+import '@fontsource/cinzel-decorative/700.css';
+import '../styles/theme.css';
+import WaxSeal from '../components/WaxSeal.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'The mythical chronicle of Packo, harbor seal of legend.',
+} = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Character Sheet' },
+  { href: '/story/', label: 'The Chronicle' },
+  { href: '/adventures/', label: 'Quest Log' },
+  { href: '/gallery/', label: 'Portrait Hall' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, ''));
+
+const favicon =
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦭</text></svg>";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={favicon} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="tome">
+      <header class="tome-header">
+        <p class="tome-title">✦ The Tome of Packo ✦</p>
+        <nav class="tome-nav" aria-label="Main">
+          {
+            nav.map(({ href, label }) => (
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="tome-footer">
+        <svg
+          width="72"
+          height="72"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+          fill="none"
+          stroke="var(--ink-faded)"
+        >
+          <circle cx="50" cy="50" r="34" stroke-width="1.5"></circle>
+          <circle cx="50" cy="50" r="27" stroke-width="0.75"></circle>
+          <path
+            d="M50 8 L54 46 L92 50 L54 54 L50 92 L46 54 L8 50 L46 46 Z"
+            fill="var(--ink-faded)"
+            stroke="none"></path>
+          <path
+            d="M50 24 L58 42 L76 50 L58 58 L50 76 L42 58 L24 50 L42 42 Z"
+            fill="var(--gold)"
+            stroke="none"
+            opacity="0.8"></path>
+          <text
+            x="50"
+            y="6"
+            text-anchor="middle"
+            font-size="10"
+            fill="var(--ink-faded)"
+            stroke="none"
+            font-family="var(--font-display)">N</text>
+        </svg>
+        <WaxSeal />
+        <p>Here ends this page of the chronicle.</p>
+      </footer>
+    </div>
+  </body>
+</html>

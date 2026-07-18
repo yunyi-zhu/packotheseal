@@ -1,0 +1,52 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+
+// Every image dropped into public/images/gallery/ appears here
+// automatically. The caption comes from the filename:
+// "packo-at-the-beach.jpg" becomes "Packo at the beach".
+const galleryDir = path.join(process.cwd(), 'public/images/gallery');
+const extensions = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif']);
+
+const images = fs.existsSync(galleryDir)
+  ? fs
+      .readdirSync(galleryDir)
+      .filter((file) => extensions.has(path.extname(file).toLowerCase()))
+      .sort()
+      .map((file) => {
+        const name = path.basename(file, path.extname(file)).replace(/[-_]+/g, ' ').trim();
+        return {
+          src: `/images/gallery/${file}`,
+          caption: name.charAt(0).toUpperCase() + name.slice(1),
+        };
+      })
+  : [];
+
+const emptyFlavors = [
+  'This frame awaits a portrait worthy of it.',
+  'Reserved for a heroic likeness, yet unpainted.',
+  'The gallery keeper assures us: art is coming.',
+];
+---
+
+<BaseLayout title="Portrait Hall · Packo">
+  <section class="sheet-head">
+    <h1>Portrait Hall</h1>
+    <p class="page-intro">
+      Likenesses of Packo, as captured by the finest court painters (and cameras) of
+      the age.
+    </p>
+  </section>
+
+  <div class="gallery-grid">
+    {
+      images.length > 0
+        ? images.map(({ src, caption }) => (
+            <ImageFrame src={src} alt={caption} caption={caption} />
+          ))
+        : emptyFlavors.map((flavor) => <ImageFrame flavor={flavor} />)
+    }
+  </div>
+</BaseLayout>

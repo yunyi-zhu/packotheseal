@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string;
+  score: number;
+}
+const { name, score } = Astro.props;
+
+const mod = Math.floor((score - 10) / 2);
+const modLabel = mod >= 0 ? `+${mod}` : `${mod}`;
+---
+
+<div class="stat">
+  <span class="stat-name">{name}</span>
+  <span class="stat-score">{score}</span>
+  <span class="stat-mod">{modLabel}</span>
+</div>

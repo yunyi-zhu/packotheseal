@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  adventure: CollectionEntry<'adventures'>;
+}
+const { adventure } = Astro.props;
+const { title, date, location, dangerLevel } = adventure.data;
+
+const dateLabel = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+// First ~150 characters of the tale, stripped of markdown syntax.
+const excerpt = (adventure.body ?? '')
+  .replace(/[#>*_`\[\]]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, 150);
+---
+
+<li class="quest-card">
+  <span class="danger-stamp">{dangerLevel}</span>
+  <h2><a href={`/adventures/${adventure.id}/`}>{title}</a></h2>
+  <p class="quest-meta">⚓ {location} · {dateLabel}</p>
+  <p class="quest-excerpt">{excerpt}&hellip;</p>
+</li>

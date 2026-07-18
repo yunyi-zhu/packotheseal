@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Mariner's Tome theme: parchment, ink, wax and gold.
+   All texture is generated in CSS/SVG so there are no image assets to manage.
+   ========================================================================== */
+
+:root {
+  --parchment: #f1e5c8;
+  --parchment-deep: #e6d5ae;
+  --parchment-shadow: #d4bf92;
+  --ink: #2e2216;
+  --ink-faded: #6b5638;
+  --ink-wash: rgba(46, 34, 22, 0.08);
+  --wax: #8b2635;
+  --wax-dark: #611823;
+  --gold: #a67c2e;
+  --sea: #29414a;
+
+  --font-display: 'Cinzel Decorative', 'Times New Roman', serif;
+  --font-body: 'IM Fell English', Georgia, serif;
+
+  /* Fine fractal noise, tinted ink, tiled over everything parchment. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.20 0 0 0 0 0.10 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink);
+  /* The desk beneath the tome: dark leather-brown. */
+  background-color: #1d1610;
+  background-image: var(--grain),
+    radial-gradient(ellipse at 50% 0%, #34281c 0%, #1d1610 70%);
+}
+
+/* --------------------------------------------------------------------------
+   The tome page itself
+   -------------------------------------------------------------------------- */
+
+.tome {
+  max-width: 66rem;
+  margin: 1.75rem auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background-color: var(--parchment);
+  background-image: var(--grain),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 250, 230, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(107, 79, 33, 0.22) 100%),
+    linear-gradient(160deg, var(--parchment) 55%, var(--parchment-deep) 100%);
+  border: 1px solid var(--ink-faded);
+  outline: 4px double var(--ink-faded);
+  outline-offset: -12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 44rem) {
+  .tome {
+    margin: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: 0.04em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); letter-spacing: 0.03em; }
+h3 { font-size: 1.15rem; }
+
+a {
+  color: var(--wax);
+  text-decoration-color: rgba(139, 38, 53, 0.4);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--wax-dark);
+  text-decoration-color: currentColor;
+}
+
+em { font-style: italic; }
+
+::selection {
+  background: var(--gold);
+  color: var(--parchment);
+}
+
+/* --------------------------------------------------------------------------
+   Ornamental divider:  ───────  ❦  ───────
+   -------------------------------------------------------------------------- */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  color: var(--ink-faded);
+  border: none;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--ink-faded);
+  box-shadow: 0 3px 0 -2px var(--ink-faded);
+}
+
+.divider-mark {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Header, navigation, footer
+   -------------------------------------------------------------------------- */
+
+.tome-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.tome-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  margin: 0 0 1rem;
+}
+
+.tome-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ink-faded);
+  border-bottom: 1px solid var(--ink-faded);
+}
+
+.tome-nav a {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.15rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.tome-nav a:hover {
+  color: var(--wax);
+}
+
+.tome-nav a[aria-current='page'] {
+  color: var(--wax);
+  border-bottom-color: var(--wax);
+}
+
+.tome-footer {
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--ink-faded);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.tome-footer svg {
+  display: block;
+  margin: 0 auto 0.5rem;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   Long-form prose (the Chronicle, adventure tales)
+   -------------------------------------------------------------------------- */
+
+.prose {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.prose p { margin: 0 0 1em; }
+
+.prose > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.2em;
+  line-height: 0.85;
+  float: left;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--wax);
+}
+
+.prose h2 {
+  margin-top: 2em;
+  text-align: center;
+}
+
+.prose h2::after {
+  content: '⚓';
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-faded);
+  margin-top: 0.4rem;
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 0.5em 1.5em;
+  border-left: 3px solid var(--gold);
+  font-style: italic;
+  color: var(--ink-faded);
+}
+
+.prose ul, .prose ol { padding-left: 1.4em; }
+
+.prose img {
+  max-width: 100%;
+  border: 1px solid var(--ink-faded);
+  padding: 6px;
+  background: var(--parchment-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Parchment panels (traits, inventory, quest cards...)
+   -------------------------------------------------------------------------- */
+
+.panel {
+  background: var(--ink-wash);
+  border: 1px solid var(--ink-faded);
+  padding: 1.1rem 1.3rem;
+}
+
+.panel h2, .panel h3 {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 1px solid var(--ink-faded);
+  padding-bottom: 0.5rem;
+}
+
+.panel ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel li {
+  padding: 0.25rem 0 0.25rem 1.4rem;
+  position: relative;
+}
+
+.panel li::before {
+  content: '✦';
+  position: absolute;
+  left: 0.2rem;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Ability score shields
+   -------------------------------------------------------------------------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr));
+  gap: 0.9rem;
+}
+
+.stat {
+  text-align: center;
+  background: var(--parchment);
+  background-image: var(--grain);
+  border: 2px solid var(--ink);
+  border-radius: 10px 10px 46% 46% / 10px 10px 28% 28%;
+  padding: 0.55rem 0.25rem 1.2rem;
+  position: relative;
+  box-shadow: inset 0 0 0 3px var(--parchment), inset 0 0 0 4px var(--ink-faded);
+}
+
+.stat-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-faded);
+}
+
+.stat-score {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.stat-mod {
+  position: absolute;
+  left: 50%;
+  bottom: -0.85rem;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  min-width: 1.7rem;
+  padding: 0.1rem 0.2rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   Framed images and their ink-sketch placeholders
+   -------------------------------------------------------------------------- */
+
+.image-frame {
+  margin: 0;
+  background: var(--parchment-deep);
+  background-image: var(--grain);
+  border: 1px solid var(--ink);
+  outline: 3px double var(--ink-faded);
+  outline-offset: -7px;
+  padding: 14px;
+  text-align: center;
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink-faded);
+}
+
+.image-frame figcaption {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-faded);
+  padding-top: 0.6rem;
+}
+
+.image-frame .sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Quest log cards and danger stamps
+   -------------------------------------------------------------------------- */
+
+.quest-list {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  margin: 2rem 0 0;
+  list-style: none;
+}
+
+.quest-card {
+  position: relative;
+  border: 1px solid var(--ink-faded);
+  background: var(--ink-wash);
+  padding: 1.2rem 1.4rem;
+}
+
+.quest-card h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+}
+
+.quest-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.quest-card h2 a:hover { color: var(--wax); }
+
+.quest-meta {
+  font-style: italic;
+  color: var(--ink-faded);
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.quest-excerpt { margin: 0; }
+
+.danger-stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wax);
+  border: 2px solid var(--wax);
+  border-radius: 3px;
+  padding: 0.2rem 0.55rem;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+  mask-image: var(--grain);
+  -webkit-mask-image: var(--grain);
+}
+
+.quest-card .danger-stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+@media (max-width: 34rem) {
+  .quest-card .danger-stamp {
+    position: static;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Wax seal
+   -------------------------------------------------------------------------- */
+
+.wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 46% 54% 52% 48% / 52% 47% 53% 48%;
+  background: radial-gradient(circle at 35% 30%, #b04352, var(--wax) 55%, var(--wax-dark));
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+    inset 0 3px 5px rgba(255, 255, 255, 0.18);
+  color: #f4d8c3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.6), 0 1px 1px rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Character sheet layout
+   -------------------------------------------------------------------------- */
+
+.sheet-head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sheet-head h1 { margin-bottom: 0.1em; }
+
+.sheet-epithet {
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink-faded);
+  margin: 0 0 0.4rem;
+}
+
+.sheet-classline {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 2fr) 3fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 44rem) {
+  .sheet-grid { grid-template-columns: 1fr; }
+}
+
+.fact-list {
+  margin: 1.5rem 0 0;
+}
+
+.fact-list dt {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  margin-top: 0.8rem;
+}
+
+.fact-list dd {
+  margin: 0.1rem 0 0;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery
+   -------------------------------------------------------------------------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.page-intro {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-faded);
+  max-width: 38rem;
+  margin: 0 auto;
+}

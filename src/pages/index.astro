@@ -1,0 +1,65 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import StatBlock from '../components/StatBlock.astro';
+
+const character = await getEntry('character', 'character');
+if (!character) throw new Error('src/content/character.md is missing');
+const { Content } = await render(character);
+const c = character.data;
+
+const stats = [
+  { name: 'STR', score: c.stats.str },
+  { name: 'DEX', score: c.stats.dex },
+  { name: 'CON', score: c.stats.con },
+  { name: 'INT', score: c.stats.int },
+  { name: 'WIS', score: c.stats.wis },
+  { name: 'CHA', score: c.stats.cha },
+  { name: 'FLF ✦', score: c.stats.flf },
+];
+---
+
+<BaseLayout title={`${c.name} · Character Sheet`}>
+  <section class="sheet-head">
+    <h1>{c.name}</h1>
+    <p class="sheet-epithet">{c.epithet}</p>
+    <p class="sheet-classline">{c.species} · {c.class} · {c.alignment}</p>
+  </section>
+
+  <div class="sheet-grid">
+    <ImageFrame src={c.portrait} alt={`Portrait of ${c.name}`} caption="The official portrait" />
+    <div>
+      <div class="stat-grid">
+        {stats.map(({ name, score }) => <StatBlock name={name} score={score} />)}
+      </div>
+      <dl class="fact-list">
+        <dt>Birthplace</dt>
+        <dd>{c.birthplace}</dd>
+        <dt>Age</dt>
+        <dd>{c.age}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="panel-grid">
+    <section class="panel">
+      <h2>Traits &amp; Features</h2>
+      <ul>{c.traits.map((t) => <li>{t}</li>)}</ul>
+    </section>
+    <section class="panel">
+      <h2>Languages</h2>
+      <ul>{c.languages.map((l) => <li>{l}</li>)}</ul>
+    </section>
+    <section class="panel">
+      <h2>Inventory</h2>
+      <ul>{c.inventory.map((i) => <li>{i}</li>)}</ul>
+    </section>
+  </div>
+
+  <div class="divider" role="presentation"><span class="divider-mark">❦</span></div>
+
+  <section class="prose">
+    <Content />
+  </section>
+</BaseLayout>

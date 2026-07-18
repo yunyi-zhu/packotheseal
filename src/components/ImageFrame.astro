@@ -1,0 +1,62 @@
+---
+// An ornate ink frame. Give it an image and it shows the image;
+// give it nothing and it shows a court painter's ink sketch of a
+// seal instead, so empty slots still look intentional.
+interface Props {
+  src?: string | undefined;
+  alt?: string;
+  caption?: string | undefined;
+  flavor?: string;
+}
+const {
+  src,
+  alt = 'Packo the harbor seal',
+  caption,
+  flavor = "The court painter has yet to capture Packo's likeness.",
+} = Astro.props;
+---
+
+<figure class="image-frame">
+  {
+    src ? (
+      <img src={src} alt={alt} loading="lazy" />
+    ) : (
+      <svg
+        class="sketch"
+        viewBox="0 0 240 150"
+        role="img"
+        aria-label="Ink sketch of a harbor seal"
+      >
+        <g
+          stroke="var(--ink)"
+          stroke-width="3"
+          stroke-linecap="round"
+          fill="var(--parchment-deep)"
+        >
+          <ellipse cx="132" cy="96" rx="80" ry="35" transform="rotate(-8 132 96)" />
+          <path d="M200 78 q 26 -14 31 -3 q -13 6 -17 14 q 13 0 19 9 q -15 8 -36 -3" />
+          <circle cx="58" cy="52" r="27" />
+          <path d="M106 122 q 5 15 22 13 q -1 -13 -10 -19" fill="none" />
+        </g>
+        <circle cx="66" cy="46" r="3.5" fill="var(--ink)" />
+        <circle cx="82" cy="56" r="2.5" fill="var(--ink)" />
+        <g stroke="var(--ink)" stroke-width="1.4" fill="none" opacity="0.8">
+          <path d="M84 60 h 17" />
+          <path d="M83 64 l 16 5" />
+          <path d="M81 68 l 13 9" />
+        </g>
+        <g stroke="var(--ink-faded)" stroke-width="1.2" fill="none" opacity="0.5">
+          <path d="M120 70 q 30 4 55 14" />
+          <path d="M116 78 q 28 4 52 13" />
+        </g>
+      </svg>
+    )
+  }
+  {
+    src && caption ? (
+      <figcaption>{caption}</figcaption>
+    ) : !src ? (
+      <figcaption>{flavor}</figcaption>
+    ) : null
+  }
+</figure>

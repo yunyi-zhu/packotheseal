@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdventureCard from '../../components/AdventureCard.astro';
+
+const adventures = (await getCollection('adventures', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="Quest Log · Packo">
+  <section class="sheet-head">
+    <h1>Quest Log</h1>
+    <p class="page-intro">
+      The recorded adventures of Packo, from coziest errand to most legendary voyage.
+    </p>
+  </section>
+
+  {
+    adventures.length > 0 ? (
+      <ul class="quest-list">
+        {adventures.map((adventure) => (
+          <AdventureCard adventure={adventure} />
+        ))}
+      </ul>
+    ) : (
+      <p class="page-intro">
+        <em>
+          No quests have been recorded yet. The chroniclers await Packo's first
+          adventure.
+        </em>
+      </p>
+    )
+  }
+</BaseLayout>
